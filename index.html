@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bracket Balance Checker — Stack ADT Visualizer</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Simulated Browser / App Top Bar -->
+    <header class="top-bar">
+      <div class="brand-group">
+        <div class="logo-badge">{ }</div>
+        <div>
+          <h1 class="app-title">Bracket Balance Checker</h1>
+          <p class="app-subtitle">Real-World Syntax &amp; DSA Test Case Stack Visualizer</p>
+        </div>
+      </div>
+      <div class="url-pill">
+        <span class="status-dot"></span>
+        <span>tamal4030.github.io/Bracket-Checker</span>
+      </div>
+    </header>
+
+    <!-- Scenario Selector: Real-World vs DSA Test Cases -->
+    <section class="card presets-card">
+      <div class="section-header">
+        <h2>1. Choose Real-World Scenario or DSA Test Case</h2>
+        <span class="hint-text">Click any sample below or enter your own expression</span>
+      </div>
+
+      <div class="preset-columns">
+        <div class="preset-group">
+          <div class="group-label real-world-label">Real-World Syntax Representations</div>
+          <div class="chip-list">
+            <button class="preset-chip" data-preset="c_func">C Function Block</button>
+            <button class="preset-chip" data-preset="algebra">Algebraic Formula</button>
+            <button class="preset-chip" data-preset="json_obj">JSON API Payload</button>
+            <button class="preset-chip chip-warn" data-preset="broken_c">Broken C Loop</button>
+          </div>
+        </div>
+
+        <div class="preset-group">
+          <div class="group-label test-case-label">DSA Lab Test Cases</div>
+          <div class="chip-list">
+            <button class="preset-chip" data-preset="tc_nested">Nested: ({[]})</button>
+            <button class="preset-chip chip-warn" data-preset="tc_mismatch">Mismatch: ([)]</button>
+            <button class="preset-chip chip-warn" data-preset="tc_extra_close">Extra Close: (()))</button>
+            <button class="preset-chip chip-warn" data-preset="tc_unclosed">Unclosed: ((a + b)</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Input & Controls -->
+      <div class="input-row">
+        <label for="exprInput" class="sr-only">Expression Input</label>
+        <input
+          type="text"
+          id="exprInput"
+          class="expr-input"
+          value="{a + [b * (c - d)]}"
+          placeholder="Type expression e.g. ({[]}) or int main() { return 0; }"
+          spellcheck="false"
+        />
+        <div class="btn-group">
+          <button id="btnCheckAll" class="btn btn-primary">Check All</button>
+          <button id="btnStep" class="btn btn-secondary">Step &rarr;</button>
+          <button id="btnAuto" class="btn btn-secondary">Auto-Play</button>
+          <button id="btnReset" class="btn btn-ghost">Reset</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Main Visualization Grid -->
+    <main class="viz-grid">
+      <!-- Left Column: Character Scanner Tape + Verdict + Trace Log -->
+      <section class="card scanner-card">
+        <div class="section-header">
+          <h2>2. Expression Character Tape (Left-to-Right Scan)</h2>
+          <span id="cursorBadge" class="meta-badge">Index: 0 / 0</span>
+        </div>
+
+        <div id="charTape" class="char-tape"></div>
+
+        <div class="legend-row">
+          <span class="legend-item"><i class="swatch sw-open"></i> Opening (Push)</span>
+          <span class="legend-item"><i class="swatch sw-match"></i> Matched (Pop)</span>
+          <span class="legend-item"><i class="swatch sw-active"></i> Current Pointer</span>
+          <span class="legend-item"><i class="swatch sw-error"></i> Mismatch / Error</span>
+          <span class="legend-item"><i class="swatch sw-ignore"></i> Ignored Token</span>
+        </div>
+
+        <!-- Result Verdict Banner -->
+        <div id="verdictBox" class="verdict-box verdict-pending">
+          <div class="verdict-title" id="verdictTitle">READY TO SCAN</div>
+          <div class="verdict-desc" id="verdictDesc">
+            Click <strong>Check All</strong> for instant validation or <strong>Step &rarr;</strong> to trace each push/pop operation.
+          </div>
+        </div>
+
+        <!-- Step Operation Log -->
+        <div class="log-panel">
+          <div class="log-header">Operation Trace Log</div>
+          <ul id="traceLog" class="trace-log"></ul>
+        </div>
+      </section>
+
+      <!-- Right Column: Live LIFO Stack Container -->
+      <aside class="card stack-card">
+        <div class="section-header">
+          <h2>3. Live Stack (LIFO)</h2>
+          <span id="stackSizeBadge" class="meta-badge">Size: 0</span>
+        </div>
+
+        <div class="stack-stats">
+          <div class="stat-pill">
+            <span class="stat-k">TOP (peek)</span>
+            <span class="stat-v" id="peekVal">EMPTY</span>
+          </div>
+          <div class="stat-pill">
+            <span class="stat-k">isEmpty()</span>
+            <span class="stat-v" id="emptyVal">true</span>
+          </div>
+        </div>
+
+        <div class="stack-well">
+          <div class="stack-top-marker">--- TOP OF STACK (LIFO) ---</div>
+          <div id="stackContainer" class="stack-items">
+            <div class="stack-empty-msg">Stack is empty (top = -1)</div>
+          </div>
+          <div class="stack-base-marker">=== STACK BASE ===</div>
+        </div>
+      </aside>
+    </main>
+
+    <footer class="app-footer">
+      <span>DSA Mini-Project &bull; Stack ADT Implementation in HTML, CSS &amp; Vanilla JavaScript</span>
+      <a href="https://github.com/tamal4030/Bracket-Checker" target="_blank" rel="noopener">GitHub Repository</a>
+    </footer>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
