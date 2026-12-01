@@ -3,6 +3,7 @@
 An interactive web-based **Bracket Balance Checker** built with HTML, CSS, and Vanilla JavaScript using the **Stack Abstract Data Type (LIFO)**. It bridges real-world syntax validation (C code blocks, algebraic formulas, JSON payloads) with standard Data Structures & Algorithms (DSA) test cases.
 
 **Live Demo:** https://tamal4030.github.io/Bracket-Checker/
+**Report File:** https://drive.google.com/file/d/1LXb_ShrdhO2n4K-C5ZuJuFxyVVRG9GzP/view?usp=sharing
 
 ## Features
 - **Real-World & DSA Presets:** Test C functions, algebraic expressions, JSON objects, and classic edge cases (`({[]})`, `([)]`, `(()))`, `((a + b)`).
